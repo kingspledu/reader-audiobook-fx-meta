@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Reader Audiobook FX — Universal Meta-Page &amp; Reproduction Kit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F6F4EE; --panel: #FFFFFF; --card: #FBF9F4; --text: #1B1915; --muted: #625C52;
+      --accent: #B47E14; --accent-soft: rgba(180, 126, 20, 0.12); --green: #15803D;
+      --border: rgba(30, 26, 18, 0.11); --shadow: 0 10px 30px rgba(24, 20, 12, 0.06);
+      --code-bg: #14181F; --code-text: #E5ECF6;
+    }
+    [data-theme="dark"] {
+      --bg: #0E1116; --panel: #161B23; --card: #1C222C; --text: #ECE8DF; --muted: #9AA3B0;
+      --accent: #E6B94E; --accent-soft: rgba(230, 185, 78, 0.15); --green: #4ADE80;
+      --border: rgba(255, 255, 255, 0.10); --shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+      --code-bg: #0A0D12; --code-text: #DDE7F5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Malgun Gothic', sans-serif;
+      line-height: 1.6; transition: background 0.2s ease, color 0.2s ease;
+    }
+    .topbar {
+      position: sticky; top: 0; z-index: 60; background: color-mix(in srgb, var(--panel) 90%, transparent);
+      backdrop-filter: blur(12px); border-bottom: 1px solid var(--border);
+      padding: 10px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .brand { font-weight: 800; font-size: 0.96rem; display: flex; align-items: center; gap: 8px; }
+    .pill-tag { font-size: 0.72rem; padding: 3px 9px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-weight: 700; }
+    .nav-links { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .btn {
+      border: 1px solid var(--border); background: var(--panel); color: var(--text);
+      padding: 7px 13px; border-radius: 9px; font-size: 0.83rem; font-weight: 600;
+      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 5px;
+      transition: all 0.15s ease;
+    }
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    [data-theme="dark"] .btn-primary { color: #161209; }
+    .btn-primary:hover { filter: brightness(1.06); color: #fff; }
+    [data-theme="dark"] .btn-primary:hover { color: #161209; }
+
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 28px 20px 72px; }
+    .hero {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 22px;
+      padding: 30px 30px 26px; box-shadow: var(--shadow); margin-bottom: 28px;
+    }
+    .hero h1 { margin: 10px 0 10px; font-size: clamp(1.65rem, 3.2vw, 2.35rem); line-height: 1.22; letter-spacing: -0.02em; }
+    .hero p { margin: 0 0 18px; color: var(--muted); font-size: 0.98rem; max-width: 860px; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(165px, 1fr)); gap: 10px; margin: 18px 0 20px; }
+    .stat { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
+    .stat .val { font-size: 1.22rem; font-weight: 800; color: var(--accent); }
+    .stat .lbl { font-size: 0.78rem; color: var(--muted); margin-top: 2px; }
+    .hero-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    section.block { margin-bottom: 36px; }
+    .sec-head { margin-bottom: 16px; }
+    .sec-head h2 { margin: 0 0 4px; font-size: 1.38rem; }
+    .sec-head p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 14px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 16px;
+      padding: 18px 20px; box-shadow: var(--shadow);
+    }
+    .step-num { font-size: 0.74rem; font-weight: 800; color: var(--accent); letter-spacing: 0.05em; text-transform: uppercase; }
+    .card h3 { margin: 5px 0 7px; font-size: 1.04rem; }
+    .card p { margin: 0; font-size: 0.86rem; color: var(--muted); }
+    .card code { font-family: 'JetBrains Mono', Consolas, monospace; font-size: 0.8em; background: var(--accent-soft); padding: 1px 5px; border-radius: 5px; }
+
+    /* Prompt Builder */
+    .builder { background: var(--panel); border: 1px solid var(--border); border-radius: 18px; padding: 22px; box-shadow: var(--shadow); }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-bottom: 14px; }
+    .field label { display: block; font-size: 0.78rem; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
+    .field input, .field select {
+      width: 100%; padding: 8px 11px; border-radius: 9px; border: 1px solid var(--border);
+      background: var(--card); color: var(--text); font-size: 0.86rem;
+    }
+    .chk-row { display: flex; gap: 14px; flex-wrap: wrap; margin: 12px 0 14px; font-size: 0.84rem; }
+    .chk-row label { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+    .code-area {
+      width: 100%; min-height: 230px; background: var(--code-bg); color: var(--code-text);
+      border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px;
+      font-family: 'JetBrains Mono', Consolas, monospace; font-size: 0.8rem; line-height: 1.55; resize: vertical;
+    }
+
+    /* Resource Viewer */
+    .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+    .tab-btn {
+      border: 1px solid var(--border); background: var(--panel); color: var(--text);
+      padding: 7px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; cursor: pointer;
+    }
+    .tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    [data-theme="dark"] .tab-btn.active { color: #161209; }
+    pre.viewer {
+      margin: 0; background: var(--code-bg); color: var(--code-text);
+      border: 1px solid var(--border); border-radius: 14px; padding: 16px;
+      max-height: 440px; overflow: auto; font-family: 'JetBrains Mono', Consolas, monospace; font-size: 0.78rem; line-height: 1.5;
+    }
+    table.manifest {
+      width: 100%; border-collapse: collapse; background: var(--panel); border: 1px solid var(--border);
+      border-radius: 14px; overflow: hidden; font-size: 0.84rem; margin-top: 16px;
+    }
+    table.manifest th, table.manifest td { padding: 10px 14px; border-bottom: 1px solid var(--border); text-align: left; }
+    table.manifest th { background: var(--card); font-size: 0.78rem; color: var(--muted); }
+    table.manifest code { font-family: 'JetBrains Mono', Consolas, monospace; font-size: 0.78rem; }
+
+    .toast {
+      position: fixed; bottom: 22px; left: 50%; transform: translateX(-50%) translateY(20px);
+      background: var(--accent); color: #fff; font-weight: 700; padding: 9px 18px;
+      border-radius: 999px; font-size: 0.85rem; opacity: 0; pointer-events: none; transition: all 0.2s ease; z-index: 200;
+    }
+    [data-theme="dark"] .toast { color: #161209; }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    footer { text-align: center; color: var(--muted); font-size: 0.82rem; padding-top: 20px; border-top: 1px solid var(--border); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span>🎧 Reader Audiobook FX Meta</span>
+      <span class="pill-tag">Dual-Edition · Whisper · Ruby-Safe · Offline 206</span>
+    </div>
+    <nav class="nav-links">
+      <a class="btn" href="https://kingspledu.github.io/bellerophon-reader/" target="_blank">실제 완성 사례 (Bellerophon) ↗</a>
+      <a class="btn" href="https://kingspledu.github.io/audiobook-reader-skill/" target="_blank">원본 오디오북 스킬 ↗</a>
+      <a class="btn" href="llms.txt" target="_blank">AI 시작 문서 (llms.txt)</a>
+      <a class="btn" href="MANUAL.md" target="_blank">전체 매뉴얼 (.md)</a>
+      <button class="btn" id="btnTheme">다크 모드</button>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="pill-tag">Reproducible Audiobook Effects Blueprint &amp; Resource Kit</span>
+      <h1>읽기 페이지에 오디오북 효과를 입히는 전체 설계도 &amp; 재현 리소스 킷</h1>
+      <p>기존 읽기 웹사이트의 본문·삽화·루비 독음(<code>&lt;ruby&gt;&lt;rt&gt;</code>)·클릭 단어장을 단 1픽셀도 훼손하지 않으면서, <strong>성우 오디션 스튜디오 → 초경량 1파일 순차 ZIP 생성기 → 화자별 RMS 음량 보정 → faster-whisper 단어 강제 정렬 → 루비 안전 노래방 하이라이트 &amp; 문장 클릭 재생 → 가로모드 자동 장면·챕터 전환 → 상·하단 단일 바 통합 → HTTP 206 오프라인 PWA</strong>까지 100% 그대로 재현할 수 있는 공개 설계도와 실행 소스 일체입니다.</p>
+
+      <div class="stats">
+        <div class="stat"><div class="val">22 / 22장</div><div class="lbl">듀얼 에디션 완주 (532 MP3)</div></div>
+        <div class="stat"><div class="val">147 KB</div><div class="lbl">22장 통합 Canvas HTML (19× 압축)</div></div>
+        <div class="stat"><div class="val">95.7% / 93.2%</div><div class="lbl">Whisper 단어 정렬률 (포쉬/스토리텔러)</div></div>
+        <div class="stat"><div class="val">0% 겹침</div><div class="lbl">상단 1줄 + 하단 단일 독 + 전체화면 연동</div></div>
+        <div class="stat"><div class="val">44.5 MB</div><div class="lbl">오프라인 206 Range PWA 캐시</div></div>
+      </div>
+
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="resources/reproduction-kit.zip" download>⬇ 전체 재현 리소스 일괄 다운로드 (reproduction-kit.zip)</a>
+        <a class="btn" href="#promptBuilder">⚡ AI 원샷 재현 프롬프트 빌더</a>
+        <a class="btn" href="#resourceVault">📦 소스 코드 열람 &amp; 복사</a>
+        <button class="btn" id="btnCopyLlmsUrl">🔗 AI 참조 주소(llms.txt) 복사</button>
+      </div>
+    </section>
+
+    <!-- 1. 8-Stage Pipeline -->
+    <section class="block">
+      <div class="sec-head">
+        <h2>1. 읽기 페이지 오디오북 효과 적용 8단계 파이프라인</h2>
+        <p>기존 웹 리더에 오디오북 기능을 무손실로 결합하는 검증된 표준 공정</p>
+      </div>
+      <div class="grid-4">
+        <article class="card">
+          <div class="step-num">Stage 01 · Voice Audition</div>
+          <h3>1파일 오디션 스튜디오 &amp; 심사</h3>
+          <p>Gemini Canvas 샌드박스 1파일(<code>build_unified_audition.py</code>)에서 후보 성우 × 대표 5문장을 즉시 생성·청취하고, 우승 성우 선택 시 채팅 붙여넣기용 JSON 코드를 자동 생성합니다.</p>
+        </article>
+        <article class="card">
+          <div class="step-num">Stage 02 · 19× Compact Canvas</div>
+          <h3>초경량 통합 순차 ZIP 생성기</h3>
+          <p><code>build_dual_master_canvas.py</code>로 공통 문장·발음·에디션 프로필을 중복 제거해 147KB 단일 HTML로 압축하고, 순수 JS CRC32 Store ZIP + <code>lamejs</code> 192k MP3로 챕터마다 순차 분할 다운로드합니다.</p>
+        </article>
+        <article class="card">
+          <div class="step-num">Stage 03 · Speaker RMS Leveling</div>
+          <h3>ZIP 검증 &amp; 화자별 상수 Gain</h3>
+          <p><code>ingest_dual_audio.py</code>가 ZIP CRC·<code>complete</code>를 검사하고, PyAV 24kHz 활성 음성 중앙값 RMS 기준 상수 gain(<code>min(-20.0, baseline-0.1)</code>)만 적용해 문장 강약 대비를 살린 192k MP3로 보정합니다.</p>
+        </article>
+        <article class="card">
+          <div class="step-num">Stage 04 · Whisper Alignment</div>
+          <h3>근거 기반 단어 타이밍 &amp; 문단 컷</h3>
+          <p><code>faster-whisper base(int8)</code>로 실제 음성에 근거한 단어 시간만 기록(미일치 단어는 <code>null</code> 유지)하고, 동일 문단 무음 컷 / 다른 문단 쉼 경계(<code>trim_start/end</code>)를 <code>timing.json</code>에 저장합니다.</p>
+        </article>
+        <article class="card">
+          <div class="step-num">Stage 05 · Ruby-Safe Karaoke</div>
+          <h3>루비·단어장 보존 노래방 강조</h3>
+          <p><code>audio-player.js</code>가 <code>&lt;rt&gt;</code>/<code>&lt;rp&gt;</code> 독음 노드를 엄격히 제외하고 영어 본문 단어만 <code>.audio-word</code>로 감싸 <code>.is-spoken</code>·<code>.is-past</code>를 깜빡임 없이 표시하며 단어장 팝업을 보존합니다.</p>
+        </article>
+        <article class="card">
+          <div class="step-num">Stage 06 · Click-to-Play</div>
+          <h3>문장 클릭 즉시 재생 &amp; 듀얼 전환</h3>
+          <p>본문 어느 문장을 클릭해도 해당 <code>scene_id</code> 세그먼트부터 즉시 재생되며, 하단 에디션 스위치(예: 영국 포쉬 ↔ 미국 스토리텔러)로 같은 문장을 실시간 비교 청취할 수 있습니다.</p>
+        </article>
+        <article class="card">
+          <div class="step-num">Stage 07 · Landscape Sync &amp; Bars</div>
+          <h3>가로모드 자동 전환 &amp; 단일 바 통합</h3>
+          <p><code>window.READER_GO_TO_SCENE/PAGE</code>로 발화에 맞춰 삽화·장면·챕터가 자동 넘어가며, 중복 하단 바(<code>.spread-nav</code>)를 숨기고 상단 1줄 + 하단 1개 통합 오디오 독으로 겹침을 제거합니다.</p>
+        </article>
+        <article class="card">
+          <div class="step-num">Stage 08 · Offline PWA &amp; Deploy</div>
+          <h3>Media Session · 206 SW · 빠른 배포</h3>
+          <p>잠금화면 제어(Media Session API), 캐시된 MP3 탐색을 위한 HTTP <code>206 Partial Content</code> Range 서비스워커(<code>sw.js</code>), <code>offline-manifest.json</code>, <code>.nojekyll</code>로 GitHub Pages에 공개 배포합니다.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 2. Interactive AI Prompt Builder -->
+    <section class="block" id="promptBuilder">
+      <div class="sec-head">
+        <h2>2. AI 에이전트 원샷 재현 프롬프트 빌더</h2>
+        <p>새 읽기 웹사이트 프로젝트에 그대로 붙여넣으면 위 8단계 오디오북 효과를 100% 동일하게 재현하는 지시문이 자동 완성됩니다.</p>
+      </div>
+      <div class="builder">
+        <div class="form-grid">
+          <div class="field"><label>프로젝트 / 책 이름</label><input id="fTitle" value="Bellerophon and the Flying Horse" /></div>
+          <div class="field"><label>에디션 A (성우 · 억양)</label><input id="fEdA" value="Charon — Refined British Posh RP (The Gentlemen swagger, child-clear)" /></div>
+          <div class="field"><label>에디션 B (성우 · 억양 · 단일이면 비움)</label><input id="fEdB" value="Sadachbia — Warm Rhythmic African American Storyteller (child-clear)" /></div>
+          <div class="field"><label>총 챕터 수</label><input id="fChapters" type="number" min="1" max="99" value="11" /></div>
+        </div>
+        <div class="chk-row">
+          <label><input type="checkbox" id="cAudition" checked /> 성우 오디션 스튜디오(1파일) 먼저 실행</label>
+          <label><input type="checkbox" id="cRuby" checked /> 루비(&lt;ruby&gt;&lt;rt&gt;) 독음 제외 노래방 가드</label>
+          <label><input type="checkbox" id="cClick" checked /> 문장 클릭 시 해당 문장부터 즉시 재생</label>
+          <label><input type="checkbox" id="cLandscape" checked /> 가로모드 장면·챕터 자동 전환 + 단일 상·하단 바</label>
+          <label><input type="checkbox" id="cOffline" checked /> Media Session + HTTP 206 Range 오프라인 SW</label>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px;flex-wrap:wrap;">
+          <strong style="font-size:0.86rem;">자동 완성된 AI 원샷 재현 프롬프트</strong>
+          <button class="btn btn-primary" id="btnCopyPrompt">📋 원샷 프롬프트 복사</button>
+        </div>
+        <textarea class="code-area" id="promptOut" readonly></textarea>
+      </div>
+    </section>
+
+    <!-- 3. 6 Hard-Won Production Fixes -->
+    <section class="block">
+      <div class="sec-head">
+        <h2>3. 실전 구축 중 해결한 6대 핵심 트러블슈팅 (재현 필수 체크포인트)</h2>
+        <p>실제 배포 및 라이브 브라우저 테스트에서 검증된 함정 방지 패턴</p>
+      </div>
+      <div class="grid-2">
+        <article class="card">
+          <div class="step-num">Lesson 01 · 19× Compression</div>
+          <h3>Canvas 통합 HTML 2.77MB → 147KB 경량화</h3>
+          <p>에디션별 전체 <code>dramatic-tts-2</code> JSON을 중복 내장하면 붙여넣기가 끊깁니다. 공통 문장·연기 지침과 18개 발음표를 1회만 선언하고 순수 JS CRC32 Store ZIP 빌더를 내장하면 147KB로 즉시 실행됩니다.</p>
+        </article>
+        <article class="card">
+          <div class="step-num">Lesson 02 · scene_id Fallback</div>
+          <h3>빈 scene_id로 인한 하이라이트·전환 무반응 차단</h3>
+          <p>인덱스 JSON에 <code>scene_id</code>가 비어 있어도 MP3 파일명(<code>_C01_S001_</code>)에서 정규식 <code>_(s\d{3})_</code>로 자동 복원하는 폴백을 <code>ingest_dual_audio.py</code>와 <code>audio-player.js</code> 양쪽에 둡니다.</p>
+        </article>
+        <article class="card">
+          <div class="step-num">Lesson 03 · Fresh DOM Wrapping</div>
+          <h3>#spreadVerse 재렌더링 시 dataset 플래그 잔류 버그</h3>
+          <p>가로모드는 같은 <code>#spreadVerse</code> 요소의 <code>innerHTML</code>만 교체합니다. <code>dataset.audioWrapped === '1'</code> 대신 <code>!container.querySelector('.audio-word')</code>를 검사해야 2번째 장면 이후에도 노래방이 유지됩니다.</p>
+        </article>
+        <article class="card">
+          <div class="step-num">Lesson 04 · Ruby &amp; Vocab Safety</div>
+          <h3>루비(&lt;rt&gt;) 제외 &amp; 클릭 단어장 공존</h3>
+          <p>DOM 텍스트 워커에서 <code>node.tagName === 'RT' || node.tagName === 'RP'</code>를 건너뛰어 발음 주석이 단어 인덱스를 밀지 않게 하고, 문장 클릭 재생 리스너는 <code>.vocab-word</code> 클릭을 가로채지 않도록 분리합니다.</p>
+        </article>
+        <article class="card">
+          <div class="step-num">Lesson 05 · Landscape Auto-Flip</div>
+          <h3>goToScene() 상태 갱신 &amp; 챕터 경계 자동 연결</h3>
+          <p><code>goToScene()</code> 내부에서 <code>state.currentScene = idx</code>를 반드시 갱신하고 <code>window.READER_GO_TO_SCENE/PAGE</code>를 노출합니다. 자동 챕터 이동 시 <code>internalNavigating = true</code>로 <code>MutationObserver</code>의 정지를 방지합니다.</p>
+        </article>
+        <article class="card">
+          <div class="step-num">Lesson 06 · Single Bar &amp; Fast Pages</div>
+          <h3>상·하단 중복 바 제거 &amp; .nojekyll 빌드 가속</h3>
+          <p>오디오 독 활성 시 중복 <code>.spread-nav</code>를 숨기고 상단 <code>.topbar</code>를 <code>flex-wrap: nowrap</code> 1줄로 고정합니다. 전체화면에서는 <code>☰ 메뉴</code> 토글 시에만 상·하단 각 1개씩 노출하며, <code>.nojekyll</code>로 배포 속도를 높입니다.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. Resource Vault -->
+    <section class="block" id="resourceVault">
+      <div class="sec-head">
+        <h2>4. 전체 재현 리소스 자료실 (열람 · 1클릭 복사 · 다운로드)</h2>
+        <p>개인 경로·민감 정보를 모두 정제한 실제 동작 소스 파일 일체입니다.</p>
+      </div>
+
+      <div class="tabs" id="codeTabs"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px;flex-wrap:wrap;">
+        <span id="viewerTitle" style="font-size:0.84rem;font-weight:700;color:var(--muted);"></span>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-primary" id="btnCopyCode">📋 현재 파일 복사</button>
+          <a class="btn" id="btnDownloadCode" download>⬇ 현재 파일 다운로드</a>
+        </div>
+      </div>
+      <pre class="viewer" id="codeViewer">불러오는 중...</pre>
+
+      <table class="manifest" id="manifestTable">
+        <thead><tr><th>파일 경로</th><th>크기</th><th>SHA-256 (앞 16자)</th><th>작업</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </section>
+
+    <footer>
+      Reader Audiobook FX Meta · Built &amp; verified from <a href="https://kingspledu.github.io/bellerophon-reader/" target="_blank" style="color:var(--accent);">Bellerophon and the Flying Horse</a> (22/22 Chapters · 532 Clips · 0% Bar Overlap)
+    </footer>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg; t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    // Theme toggle
+    const btnTheme = document.getElementById('btnTheme');
+    let dark = localStorage.getItem('ab_meta_theme') === 'dark';
+    function applyTheme() {
+      document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+      btnTheme.textContent = dark ? '라이트 모드' : '다크 모드';
+      localStorage.setItem('ab_meta_theme', dark ? 'dark' : 'light');
+    }
+    btnTheme.addEventListener('click', () => { dark = !dark; applyTheme(); });
+    applyTheme();
+
+    // Prompt Builder
+    function updatePrompt() {
+      const title = document.getElementById('fTitle').value.trim() || 'My Reader';
+      const edA = document.getElementById('fEdA').value.trim();
+      const edB = document.getElementById('fEdB').value.trim();
+      const chs = document.getElementById('fChapters').value || '11';
+      const useAudition = document.getElementById('cAudition').checked;
+      const useRuby = document.getElementById('cRuby').checked;
+      const useClick = document.getElementById('cClick').checked;
+      const useLandscape = document.getElementById('cLandscape').checked;
+      const useOffline = document.getElementById('cOffline').checked;
+
+      const lines = [
+        `https://kingspledu.github.io/reader-audiobook-fx-meta/llms.txt 와 MANUAL.md, resources/reproduction-kit.zip을 기준으로`,
+        `현재 읽기 웹사이트("${title}", 총 ${chs}장)에 아래 오디오북 효과를 기존 본문·삽화·단어장 보존 상태로 적용해 줘:`,
+        ``,
+        `1. [에디션 & 성우 구성]`,
+        `   - Edition A: ${edA}`,
+        ...(edB ? [`   - Edition B: ${edB} (듀얼 에디션 실시간 전환 스위치 제공)`] : [`   - 단일 에디션 구성`]),
+        ...(useAudition ? [`   - 본 제작 전 1파일 Gemini Canvas 오디션 스튜디오(build_unified_audition.py)로 후보 비교 및 확정 JSON 추출`] : []),
+        ``,
+        `2. [초경량 통합 Canvas HTML & 순차 분할 ZIP 생성]`,
+        `   - build_dual_master_canvas.py 패턴으로 공통 문장·발음·프로필을 중복 제거해 단일 초경량 Canvas HTML을 생성하고,`,
+        `   - 챕터 완료마다 192kbps mono MP3 + mp3-zip-index-1 JSON + CSV를 순차 분할 ZIP 다운로드하게 구성해.`,
+        ``,
+        `3. [화자별 RMS 음량 보정 & faster-whisper 단어 강제 정렬]`,
+        `   - ingest_dual_audio.py로 ZIP CRC/완전성 검증 → 에디션별 중앙값 RMS 상수 gain 보정 → faster-whisper base(int8) 단어 정렬(미일치 null 유지) → 파일명 기반 scene_id 폴백 추출 → timing.json / catalog.json / editions.json 생성.`,
+        ``,
+        `4. [리더 UI 통합]`,
+        `   - audio-player.js / audio-player.css 적용 (기존 본문·삽화·단어장 100% 보존).`,
+        ...(useRuby ? [`   - <rt>/<rp> 루비 독음 노드를 제외한 .audio-word 래핑(매 렌더 재검사) + 깜빡임 없는 노래방 하이라이트(.is-spoken/.is-past).`] : [`   - .audio-word 노래방 단어 하이라이트 적용.`]),
+        ...(useClick ? [`   - 본문 문장 클릭 시 해당 문장부터 즉시 재생(.vocab-word 단어장 팝업 클릭과 이벤트 분리).`] : []),
+        ...(useLandscape ? [`   - app.js에 data-scene-id 및 window.READER_GO_TO_SCENE/PAGE 연결해 가로모드 장면·챕터 자동 전환 + 상단 1줄/하단 단일 오디오 독 통합(중복 .spread-nav 제거).`] : []),
+        ...(useOffline ? [`   - Media Session API + HTTP 206 Partial Content Range 지원 sw.js + offline-manifest.json + .nojekyll 포함 GitHub Pages 배포 및 라이브 브라우저 검증.`] : [`   - GitHub Pages 배포 및 라이브 브라우저 검증.`]),
+      ];
+      document.getElementById('promptOut').value = lines.join('\n');
+    }
+    ['fTitle','fEdA','fEdB','fChapters','cAudition','cRuby','cClick','cLandscape','cOffline'].forEach(id => {
+      document.getElementById(id).addEventListener('input', updatePrompt);
+      document.getElementById(id).addEventListener('change', updatePrompt);
+    });
+    updatePrompt();
+
+    document.getElementById('btnCopyPrompt').addEventListener('click', async () => {
+      await navigator.clipboard.writeText(document.getElementById('promptOut').value);
+      showToast('AI 원샷 재현 프롬프트가 복사되었습니다!');
+    });
+    document.getElementById('btnCopyLlmsUrl').addEventListener('click', async () => {
+      await navigator.clipboard.writeText('https://kingspledu.github.io/reader-audiobook-fx-meta/llms.txt');
+      showToast('AI 참조 주소(llms.txt)가 복사되었습니다!');
+    });
+
+    // Resource Viewer
+    const VIEW_FILES = [
+      { label: 'audio-player.js', path: 'resources/audio-player.js' },
+      { label: 'audio-player.css', path: 'resources/audio-player.css' },
+      { label: 'sw.js (206 Range)', path: 'resources/sw.js' },
+      { label: 'ingest_dual_audio.py', path: 'resources/ingest_dual_audio.py' },
+      { label: 'build_dual_master_canvas.py', path: 'resources/build_dual_master_canvas.py' },
+      { label: 'build_unified_audition.py', path: 'resources/build_unified_audition.py' },
+      { label: 'timing.sample.json', path: 'resources/schemas/timing.sample.json' },
+      { label: 'MANUAL.md', path: 'MANUAL.md' },
+    ];
+    let currentCodeText = '';
+
+    async function loadFile(idx) {
+      const item = VIEW_FILES[idx];
+      document.querySelectorAll('#codeTabs .tab-btn').forEach((b, i) => b.classList.toggle('active', i === idx));
+      document.getElementById('viewerTitle').textContent = item.path;
+      const dl = document.getElementById('btnDownloadCode');
+      dl.href = item.path;
+      dl.download = item.path.split('/').pop();
+      const viewer = document.getElementById('codeViewer');
+      viewer.textContent = '불러오는 중...';
+      try {
+        const r = await fetch(item.path, { cache: 'no-cache' });
+        currentCodeText = await r.text();
+        viewer.textContent = currentCodeText;
+      } catch (e) {
+        viewer.textContent = '로드 실패: ' + e.message;
+      }
+    }
+
+    document.getElementById('codeTabs').innerHTML = VIEW_FILES.map((f, i) =>
+      `<button class="tab-btn ${i===0?'active':''}" onclick="loadFile(${i})">${f.label}</button>`
+    ).join('');
+    window.loadFile = loadFile;
+    loadFile(0);
+
+    document.getElementById('btnCopyCode').addEventListener('click', async () => {
+      if (!currentCodeText) return;
+      await navigator.clipboard.writeText(currentCodeText);
+      showToast('현재 리소스 코드가 복사되었습니다!');
+    });
+
+    // Load manifest.json table
+    fetch('manifest.json').then(r => r.json()).then(m => {
+      document.querySelector('#manifestTable tbody').innerHTML = m.files.map(f => `
+        <tr>
+          <td><code>${f.path}</code></td>
+          <td>${(f.bytes / 1024).toFixed(1)} KB</td>
+          <td><code>${f.sha256.slice(0, 16)}…</code></td>
+          <td><a class="btn" style="padding:4px 9px;font-size:0.75rem;" href="${f.path}" download>⬇ 받기</a></td>
+        </tr>
+      `).join('');
+    }).catch(() => {});
+  </script>
+</body>
+</html>

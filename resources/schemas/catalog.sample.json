@@ -1,0 +1,86 @@
+{
+  "edition": "posh",
+  "label": "영국 포쉬 (Charon)",
+  "short": "🇬🇧 포쉬",
+  "voice": "Charon",
+  "chapters": {
+    "1": {
+      "chapter": 1,
+      "timing_url": "audio/posh/ch01/timing.json",
+      "clips": 14,
+      "duration": 57.721,
+      "word_timing_coverage": 0.9561
+    },
+    "2": {
+      "chapter": 2,
+      "timing_url": "audio/posh/ch02/timing.json",
+      "clips": 17,
+      "duration": 61.01,
+      "word_timing_coverage": 0.9565
+    },
+    "3": {
+      "chapter": 3,
+      "timing_url": "audio/posh/ch03/timing.json",
+      "clips": 17,
+      "duration": 61.037,
+      "word_timing_coverage": 0.9661
+    },
+    "4": {
+      "chapter": 4,
+      "timing_url": "audio/posh/ch04/timing.json",
+      "clips": 20,
+      "duration": 71.04,
+      "word_timing_coverage": 0.9688
+    },
+    "5": {
+      "chapter": 5,
+      "timing_url": "audio/posh/ch05/timing.json",
+      "clips": 19,
+      "duration": 67.879,
+      "word_timing_coverage": 0.9829
+    },
+    "6": {
+      "chapter": 6,
+      "timing_url": "audio/posh/ch06/timing.json",
+      "clips": 32,
+      "duration": 102.274,
+      "word_timing_coverage": 0.9383
+    },
+    "7": {
+      "chapter": 7,
+      "timing_url": "audio/posh/ch07/timing.json",
+      "clips": 31,
+      "duration": 96.972,
+      "word_timing_coverage": 0.9603
+    },
+    "8": {
+      "chapter": 8,
+      "timing_url": "audio/posh/ch08/timing.json",
+      "clips": 22,
+      "duration": 86.999,
+      "word_timing_coverage": 0.9187
+    },
+    "9": {
+      "chapter": 9,
+      "timing_url": "audio/posh/ch09/timing.json",
+      "clips": 28,
+      "duration": 97.47,
+      "word_timing_coverage": 0.9609
+    },
+    "10": {
+      "chapter": 10,
+      "timing_url": "audio/posh/ch10/timing.json",
+      "clips": 30,
+      "duration": 113.847,
+      "word_timing_coverage": 0.9894
+    },
+    "11": {
+      "chapter": 11,
+      "timing_url": "audio/posh/ch11/timing.json",
+      "clips": 36,
+      "duration": 123.979,
+      "word_timing_coverage": 0.9253
+    }
+  },
+  "missing_chapters": []
+}

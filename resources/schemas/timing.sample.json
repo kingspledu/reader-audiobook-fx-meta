@@ -1,0 +1,182 @@
+{
+  "edition": "posh",
+  "voice": "Charon",
+  "chapter": 1,
+  "duration": 57.721,
+  "timing_coverage": 0.9561,
+  "gain_db": -4.458,
+  "engine": "faster-whisper/base/int8",
+  "method": "Whisper word alignment; independent leveled 192k MP3; browser-only paragraph cuts",
+  "segments": [
+    {
+      "src": "audio/posh/ch01/clips/BEL_POSH_C01_V01_0000_C01_S001_STORYTELLER_4bffd995d3ad.mp3",
+      "order": 0,
+      "speaker": "Posh British Narrator (Charon)",
+      "voice": "Charon",
+      "scene_id": "s001",
+      "paragraph_id": null,
+      "sentence_id": "",
+      "text": "Long ago, there was a young man named Bellerophon.",
+      "original_duration": 4.466,
+      "trim_start": 0.0,
+      "trim_end": 4.466,
+      "duration": 4.466,
+      "offset": 0.0,
+      "words": [
+        {
+          "scene": "s001",
+          "sentence": "",
+          "word": 0,
+          "text": "Long",
+          "start": 0.0,
+          "end": 0.48
+        },
+        {
+          "scene": "s001",
+          "sentence": "",
+          "word": 1,
+          "text": "ago",
+          "start": 0.48,
+          "end": 0.86
+        },
+        {
+          "scene": "s001",
+          "sentence": "",
+          "word": 2,
+          "text": "there",
+          "start": 1.24,
+          "end": 1.5
+        },
+        {
+          "scene": "s001",
+          "sentence": "",
+          "word": 3,
+          "text": "was",
+          "start": 1.5,
+          "end": 1.62
+        },
+        {
+          "scene": "s001",
+          "sentence": "",
+          "word": 4,
+          "text": "a",
+          "start": 1.62,
+          "end": 1.76
+        },
+        {
+          "scene": "s001",
+          "sentence": "",
+          "word": 5,
+          "text": "young",
+          "start": 1.76,
+          "end": 1.96
+        },
+        {
+          "scene": "s001",
+          "sentence": "",
+          "word": 6,
+          "text": "man",
+          "start": 1.96,
+          "end": 2.34
+        },
+        {
+          "scene": "s001",
+          "sentence": "",
+          "word": 7,
+          "text": "named",
+          "start": 2.34,
+          "end": 2.84
+        },
+        {
+          "scene": "s001",
+          "sentence": "",
+          "word": 8,
+          "text": "Bellerophon",
+          "start": 2.84,
+          "end": 3.78
+        }
+      ]
+    },
+    {
+      "src": "audio/posh/ch01/clips/BEL_POSH_C01_V01_0001_C01_S002_STORYTELLER_35ca73f4176a.mp3",
+      "order": 1,
+      "speaker": "Posh British Narrator (Charon)",
+      "voice": "Charon",
+      "scene_id": "s002",
+      "paragraph_id": null,
+      "sentence_id": "",
+      "text": "He lived in a Greek city called Corinth.",
+      "original_duration": 3.97,
+      "trim_start": 0.0,
+      "trim_end": 3.97,
+      "duration": 3.97,
+      "offset": 4.466,
+      "words": [
+        {
+          "scene": "s002",
+          "sentence": "",
+          "word": 0,
+          "text": "He",
+          "start": 0.0,
+          "end": 0.38
+        },
+        {
+          "scene": "s002",
+          "sentence": "",
+          "word": 1,
+          "text": "lived",
+          "start": 0.38,
+          "end": 0.8
+        },
+        {
+          "scene": "s002",
+          "sentence": "",
+          "word": 2,
+          "text": "in",
+          "start": 0.8,
+          "end": 0.98
+        },
+        {
+          "scene": "s002",
+          "sentence": "",
+          "word": 3,
+          "text": "a",
+          "start": 0.98,
+          "end": 1.12
+        },
+        {
+          "scene": "s002",
+          "sentence": "",
+          "word": 4,
+          "text": "Greek",
+          "start": 1.12,
+          "end": 1.38
+        },
+        {
+          "scene": "s002",
+          "sentence": "",
+          "word": 5,
+          "text": "city",
+          "start": 1.38,
+          "end": 1.92
+        },
+        {
+          "scene": "s002",
+          "sentence": "",
+          "word": 6,
+          "text": "called",
+          "start": 1.92,
+          "end": 2.46
+        },
+        {
+          "scene": "s002",
+          "sentence": "",
+          "word": 7,
+          "text": "Corinth",
+          "start": 2.46,
+          "end": 2.98
+        }
+      ]
+    }
+  ]
+}

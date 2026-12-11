@@ -1,0 +1,21 @@
+# Reader Audiobook FX — Universal Meta-Page & Reproduction Kit
+> Live Site: https://kingspledu.github.io/reader-audiobook-fx-meta/
+> Reference Implementation: https://kingspledu.github.io/bellerophon-reader/
+
+## AI Agent Reading Order
+1. MANUAL.md — Complete 8-stage pipeline, architecture, and 6 production bug-fix lessons
+2. manifest.json — SHA-256 and byte-size index of every bundled resource
+3. resources/reproduction-kit.zip — All scripts, UI modules, Service Worker, and JSON schemas in one ZIP
+
+## Core Reproduction Resources
+- resources/audio-player.js — Dual-edition bottom dock, Ruby-safe (<rt>-excluded) karaoke highlighter, click-sentence-to-play, Landscape auto-flip & chapter auto-advance, Media Session API, offline cache installer
+- resources/audio-player.css — Unified 1-row topbar + 1 non-overlapping bottom dock + fullscreen integration + 3-theme karaoke styles
+- resources/sw.js — Offline Service Worker with HTTP 206 Partial Content Range support for cached MP3 seeking
+- resources/ingest_dual_audio.py — CRC verifier, PyAV 24kHz RMS speaker median constant-gain leveling (192kbps mono), faster-whisper base(int8) word alignment, paragraph-boundary cuts, timing/catalog/offline-manifest builder
+- resources/build_unified_audition.py — 1-file Gemini Canvas Audition Studio HTML generator with auto-generated casting result code
+- resources/build_audition_player.py — Interactive 30-MP3 audition judging webpage builder
+- resources/build_dual_master_canvas.py — Ultra-lightweight (~147KB) deduplicated 22-chapter sequential per-chapter MP3 ZIP Canvas generator
+- resources/schemas/timing.sample.json
+- resources/schemas/catalog.sample.json
+- resources/schemas/editions.sample.json
+- resources/schemas/offline-manifest.sample.json

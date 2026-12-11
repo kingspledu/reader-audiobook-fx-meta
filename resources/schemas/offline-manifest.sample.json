@@ -1,0 +1,32 @@
+{
+  "version": "reader-audio-v1",
+  "total_bytes": 46600000,
+  "file_count": 566,
+  "files": [
+    {
+      "path": "index.html",
+      "bytes": 14800,
+      "sha256": "<SHA256>"
+    },
+    {
+      "path": "audio-player.js",
+      "bytes": 13500,
+      "sha256": "<SHA256>"
+    },
+    {
+      "path": "audio/editions.json",
+      "bytes": 420,
+      "sha256": "<SHA256>"
+    },
+    {
+      "path": "audio/posh/ch01/timing.json",
+      "bytes": 28400,
+      "sha256": "<SHA256>"
+    },
+    {
+      "path": "audio/posh/ch01/clips/BEL_POSH_C01_V01_0000_C01_S001_STORYTELLER_4bffd995d3ad.mp3",
+      "bytes": 107200,
+      "sha256": "<SHA256>"
+    }
+  ]
+}

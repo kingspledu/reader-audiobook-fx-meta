@@ -1,0 +1,75 @@
+{
+  "project": "reader-audiobook-fx-meta",
+  "files": [
+    {
+      "path": "build_meta_kit.py",
+      "bytes": 12418,
+      "sha256": "50901800ff5aa27277c1a53745243e5744cb5beb27c3c4d909a4c3e59c6a563c"
+    },
+    {
+      "path": "MANUAL.md",
+      "bytes": 5946,
+      "sha256": "723f9c06aa04128058077cd770b314f4c6b9e417a3d9beafbd0c7e952132e1ac"
+    },
+    {
+      "path": "resources/audio-player.css",
+      "bytes": 5504,
+      "sha256": "90626d49d7d9ab74de1bf7c2058c7fed3668ed7a7eab7dd87b043b40566568e7"
+    },
+    {
+      "path": "resources/audio-player.js",
+      "bytes": 22931,
+      "sha256": "670de102e3b672c302fb68fb0887837de28c53b1c62de0547ad2a4c95bb91ebb"
+    },
+    {
+      "path": "resources/build_audition_player.py",
+      "bytes": 20798,
+      "sha256": "0e5ba207a77b516ee548144215cac024ffaf4c208a01ea2b5390fd4925f0e109"
+    },
+    {
+      "path": "resources/build_dual_master_canvas.py",
+      "bytes": 26090,
+      "sha256": "9d1d752867c72d1f55c2a4c36cda73d7b83c234f653281c60323616d352e6287"
+    },
+    {
+      "path": "resources/build_unified_audition.py",
+      "bytes": 33756,
+      "sha256": "9d03ef16d640e5fc82bd507ddb29a4754ecec3c48aa928af6f32ff030a7fac3d"
+    },
+    {
+      "path": "resources/ingest_dual_audio.py",
+      "bytes": 17142,
+      "sha256": "97eea7e15101f5048ca05c8ddfd163932b00e97d4229b9851bd64363d35edf75"
+    },
+    {
+      "path": "resources/reproduction-kit.zip",
+      "bytes": 46272,
+      "sha256": "79db7c96ba51838794b551a910f21e447732e6ff04037f64446aabec90ef4c6e"
+    },
+    {
+      "path": "resources/schemas/catalog.sample.json",
+      "bytes": 2127,
+      "sha256": "b01e1763201eb6c283e4c016608d612d591f934646ceb308ad13d645c042db22"
+    },
+    {
+      "path": "resources/schemas/editions.sample.json",
+      "bytes": 775,
+      "sha256": "912c7a1f0a4a99374a95975bbdfc5cbe6e916f464d210f9decdcfe157939ac39"
+    },
+    {
+      "path": "resources/schemas/offline-manifest.sample.json",
+      "bytes": 681,
+      "sha256": "2758ebc3fa3f0f5b54a28983e385addc0f5238d508f86697e4f7d17d12587c12"
+    },
+    {
+      "path": "resources/schemas/timing.sample.json",
+      "bytes": 4325,
+      "sha256": "e52d4da81801dee9e9ee704da0aa262ce1e3a63499e6de931308d6cdbafa0b36"
+    },
+    {
+      "path": "resources/sw.js",
+      "bytes": 1851,
+      "sha256": "8f758ee30bfd05a20b3a8f82a3ae633d0a070eccb1891298334757496a47da6a"
+    }
+  ]
+}
